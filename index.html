@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHADOW SHOP - VIP SYSTEM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #7b2cbf; --cyan: #00f2ff; --bg: #050505; --card: #12141d; --text: #e2e8f0; --green: #00ff88; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding-bottom: 30px; }
+        .header { background: var(--card); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 100; }
+        .container { padding: 15px; max-width: 500px; margin: auto; }
+        .card { background: var(--card); border-radius: 15px; padding: 20px; border: 1px solid #2d334a; margin-bottom: 20px; }
+        .input-pro { width: 100%; padding: 12px; margin: 8px 0; background: #080a12; border: 1px solid #333; color: white; border-radius: 10px; outline: none; }
+        .btn-main { width: 100%; padding: 12px; background: var(--cyan); border: none; font-weight: 900; border-radius: 10px; cursor: pointer; color: #000; }
+        .receive-box { background: rgba(0, 255, 136, 0.1); border-radius: 10px; padding: 12px; margin: 10px 0; border: 1px dashed var(--green); text-align: center; }
+        .item-img { width: 100%; border-radius: 10px; height: 120px; object-fit: cover; border: 1px solid var(--primary); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <i class="fas fa-bars" style="color: var(--cyan); font-size: 20px;"></i>
+        <div style="font-weight:900;">SHADOW <span style="color:var(--cyan)">SHOP</span></div>
+        <div style="color:var(--green); font-weight:bold; border: 1px solid var(--green); padding: 4px 10px; border-radius: 15px;">17.400đ</div>
+    </div>
+
+    <div class="container">
+        <div class="card" style="display: flex; gap: 10px;">
+            <button class="btn-main" style="flex: 1;">ĐĂNG NHẬP</button>
+            <button class="btn-main" style="flex: 1; background:none; border:1px solid var(--cyan); color:var(--cyan);">ĐĂNG KÝ</button>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <img src="lv5.jpg" class="item-img">
+            <h4>ACC CLONE LV5</h4>
+            <b style="color:var(--cyan)">Giá: 2.500đ</b><br><br>
+            <button class="btn-main">MUA NGAY</button>
+        </div>
+
+        <div class="card">
+            <img src="drip.jpg" class="item-img">
+            <h4>DỊCH VỤ DRIP VIP</h4>
+            <select class="input-pro">
+                <option>1 Ngày - 60.000đ</option>
+                <option>7 Ngày - 100.000đ</option>
+                <option>30 Ngày - 160.000đ</option>
+            </select>
+            <button class="btn-main">MUA NGAY</button>
+        </div>
+
+        <div class="card">
+            <img src="zygame.jpg" class="item-img">
+            <h4>DỊCH VỤ ZYGAME</h4>
+            <select class="input-pro">
+                <option>1 Ngày - 35.000đ</option>
+                <option>3 Ngày - 55.000đ</option>
+                <option>7 Ngày - 85.000đ</option>
+                <option>30 Ngày - 130.000đ</option>
+            </select>
+            <button class="btn-main">MUA NGAY</button>
+        </div>
+
+        <div class="card">
+            <h3 style="text-align:center; color:var(--cyan); margin-top:0;">NẠP THẺ CÀO AUTO</h3>
+            <label style="font-size: 13px;">Loại thẻ:</label>
+            <select id="card-type" class="input-pro" onchange="updateVal()">
+                <option value="Viettel">Viettel (CK 13%)</option>
+                <option value="Vinaphone">Vinaphone (CK 10%)</option>
+                <option value="Mobifone">Mobifone (CK 18%)</option>
+                <option value="Garena">Garena (CK 12.5%)</option>
+                <option value="Zing">Zing (CK 12.5%)</option>
+                <option value="Vcoin">Vcoin (CK 13%)</option>
+                <option value="Scoin">Scoin (CK 33.001%)</option>
+            </select>
+            <label style="font-size: 13px;">Mệnh giá:</label>
+            <select id="card-amount" class="input-pro" onchange="updateVal()">
+                <option value="10000">10.000đ</option>
+                <option value="20000">20.000đ</option>
+                <option value="50000">50.000đ</option>
+                <option value="100000">100.000đ</option>
+                <option value="500000">500.000đ</option>
+                <option value="1000000">1.000.000đ</option>
+            </select>
+            <div class="receive-box">
+                Thực nhận: <b id="receive-val" style="color:var(--green); font-size:18px;">8.700đ</b>
+            </div>
+            <input type="text" id="seri" class="input-pro" placeholder="Số Seri">
+            <input type="text" id="pin" class="input-pro" placeholder="Mã PIN">
+            <button id="btn-nap" class="btn-main" style="background: var(--green);" onclick="process()">GỬI THẺ CÀO</button>
+            <p style="text-align:center; font-size:11px; color:#aaa; margin-top:10px;">Thẻ sẽ được Admin duyệt qua Telegram.</p>
+        </div>
+    </div>
+
+    <script>
+        const SURL = "https://script.google.com/macros/s/AKfycbx0MCFow81zcZbk2uV4n3wY8IwncS77Ck_OTk6khjyDvEloEaVpr0hk7y1LqbHgm1Llnw/exec";
+        const CK = { "Viettel": 0.13, "Vinaphone": 0.10, "Mobifone": 0.18, "Garena": 0.125, "Zing": 0.125, "Vcoin": 0.13, "Scoin": 0.33001 };
+
+        function updateVal() {
+            let t = document.getElementById('card-type').value;
+            let a = document.getElementById('card-amount').value;
+            document.getElementById('receive-val').innerText = Math.floor(a * (1 - CK[t])).toLocaleString() + "đ";
+        }
+
+        async function process() {
+            let s = document.getElementById('seri').value.trim();
+            let p = document.getElementById('pin').value.trim();
+            if(!s || !p) return alert("Vui lòng nhập đủ thông tin!");
+            document.getElementById('btn-nap').innerText = "ĐANG GỬI...";
+            try {
+                await fetch(SURL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({
+                    action: "deposit", user: "vinh_khach", type: document.getElementById('card-type').value,
+                    amount: document.getElementById('card-amount').value, receive: document.getElementById('receive-val').innerText,
+                    seri: s, pin: p
+                })});
+                alert("Gửi thẻ thành công! Vui lòng đợi Admin duyệt qua Telegram.");
+                location.reload();
+            } catch (e) { alert("Lỗi!"); }
+        }
+    </script>
+</body>
+</html>
